@@ -52,4 +52,11 @@ public class MainScreenControllerr {
         theModel.addAttribute("productkeyword",productkeyword);
         return "mainscreen";
     }
+
+    @GetMapping("/about")
+    public String showAboutPage(Model model) {
+        // Add any necessary attributes to the model if needed
+        // model.addAttribute("attributeName", attributeValue);
+        return "about";
+    }
 }
