@@ -55,8 +55,36 @@ public class MainScreenControllerr {
 
     @GetMapping("/about")
     public String showAboutPage(Model model) {
-        // Add any necessary attributes to the model if needed
-        // model.addAttribute("attributeName", attributeValue);
         return "about";
+    }
+
+    private void addSampleInventory() {
+        if (partService.listAll("").isEmpty() && productService.listAll("").isEmpty()) {
+            // Create and save sample ingredients (parts)
+            Part espresso = new Part("Espresso", 1.0, 500);
+            Part milk = new Part("Milk", 0.5, 1000);
+            Part whippedCream = new Part("Whipped Cream", 0.25, 200);
+            Part chocolateSyrup = new Part("Chocolate Syrup", 0.75, 300);
+            Part caramelSyrup = new Part("Caramel Syrup", 0.75, 300);
+
+            partService.save(espresso);
+            partService.save(milk);
+            partService.save(whippedCream);
+            partService.save(chocolateSyrup);
+            partService.save(caramelSyrup);
+
+            // Create and save sample drinks (products)
+            Product americano = new Product("Americano", 3.0, 10);
+            Product cappuccino = new Product("Cappuccino", 4.0, 12);
+            Product mocha = new Product("Mocha", 4.5, 8);
+            Product hotChocolate = new Product("Hot Chocolate", 3.5, 15);
+            Product caramelLatte = new Product("Caramel Latte", 4.5, 10);
+
+            productService.save(americano);
+            productService.save(cappuccino);
+            productService.save(mocha);
+            productService.save(hotChocolate);
+            productService.save(caramelLatte);
+        }
     }
 }
