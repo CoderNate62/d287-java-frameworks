@@ -16,6 +16,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import javax.annotation.PostConstruct;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  *
  *
@@ -25,8 +30,8 @@ import java.util.List;
 
 @Controller
 public class MainScreenControllerr {
-   // private final PartRepository partRepository;
-   // private final ProductRepository productRepository;'
+    // private final PartRepository partRepository;
+    // private final ProductRepository productRepository;'
 
     private PartService partService;
     private ProductService productService;
@@ -39,20 +44,21 @@ public class MainScreenControllerr {
         this.productRepository = productRepository;
     }*/
 
-    public MainScreenControllerr(PartService partService,ProductService productService){
-        this.partService=partService;
-        this.productService=productService;
+    public MainScreenControllerr(PartService partService, ProductService productService) {
+        this.partService = partService;
+        this.productService = productService;
     }
+
     @GetMapping("/mainscreen")
-    public String listPartsandProducts(Model theModel, @Param("partkeyword") String partkeyword, @Param("productkeyword") String productkeyword){
+    public String listPartsandProducts(Model theModel, @Param("partkeyword") String partkeyword, @Param("productkeyword") String productkeyword) {
         //add to the sprig model
-        List<Part> partList=partService.listAll(partkeyword);
-        theModel.addAttribute("parts",partList);
-        theModel.addAttribute("partkeyword",partkeyword);
-    //    theModel.addAttribute("products",productService.findAll());
-        List<Product> productList=productService.listAll(productkeyword);
+        List<Part> partList = partService.listAll(partkeyword);
+        theModel.addAttribute("parts", partList);
+        theModel.addAttribute("partkeyword", partkeyword);
+        //    theModel.addAttribute("products",productService.findAll());
+        List<Product> productList = productService.listAll(productkeyword);
         theModel.addAttribute("products", productList);
-        theModel.addAttribute("productkeyword",productkeyword);
+        theModel.addAttribute("productkeyword", productkeyword);
         return "mainscreen";
     }
 
@@ -93,16 +99,13 @@ public class MainScreenControllerr {
     }
 
     @GetMapping("/buynow")
-    public String buyNow(@RequestParam("productID") int productID, Model model, RedirectAttributes redirectAttributes) {
+    public String buyNow(@RequestParam("productID") int productID, Model model) {
         Product product = productService.findById(productID);
         if (product != null && product.getInv() > 0) {
             product.setInv(product.getInv() - 1);
             productService.save(product);
-            redirectAttributes.addFlashAttribute("successMessage", "Purchase successful!");
-        } else {
-            redirectAttributes.addFlashAttribute("errorMessage", "Purchase failed: Product not available or out of stock.");
+            return "confirmation";
         }
-
-        return "redirect:/mainscreen";
+        return "buyerror";
     }
 }
