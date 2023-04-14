@@ -17,6 +17,13 @@ import javax.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import com.example.demo.exceptions.InvalidInventoryException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+
 /**
  *
  *
@@ -167,5 +174,11 @@ public class AddProductController {
         }
         theModel.addAttribute("availparts",availParts);
         return "productForm";
+    }
+
+    @ExceptionHandler(InvalidInventoryException.class)
+    public String handleInvalidInventoryException(InvalidInventoryException e, Model model) {
+        model.addAttribute("errorMessage", e.getMessage());
+        return "errorPage";
     }
 }
