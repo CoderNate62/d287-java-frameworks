@@ -29,6 +29,12 @@ public class Part implements Serializable {
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
 
+    @Column
+    private Integer maxInv;
+
+    @Column
+    private Integer minInv;
+
     @ManyToMany
     @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
             inverseJoinColumns=@JoinColumn(name="product_id"))
@@ -37,17 +43,21 @@ public class Part implements Serializable {
     public Part() {
     }
 
-    public Part(String name, double price, int inv) {
+    public Part(String name, double price, int inv, Integer maxInv, Integer minInv) {
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.maxInv = maxInv;
+        this.minInv = minInv;
     }
 
-    public Part(long id, String name, double price, int inv) {
+    public Part(long id, String name, double price, int inv, Integer maxInv, Integer minInv) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.maxInv = maxInv;
+        this.minInv = minInv;
     }
 
     public long getId() {
@@ -88,6 +98,23 @@ public class Part implements Serializable {
 
     public void setProducts(Set<Product> products) {
         this.products = products;
+    }
+
+    // Add getter and setter methods for maxInv and minInv
+    public Integer getMaxInv() {
+        return maxInv;
+    }
+
+    public void setMaxInv(Integer maxInv) {
+        this.maxInv = maxInv;
+    }
+
+    public Integer getMinInv() {
+        return minInv;
+    }
+
+    public void setMinInv(Integer minInv) {
+        this.minInv = minInv;
     }
 
     public String toString(){

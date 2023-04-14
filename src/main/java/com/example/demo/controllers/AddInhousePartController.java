@@ -32,13 +32,13 @@ public class AddInhousePartController{
     @GetMapping("/showFormAddInPart")
     public String showFormAddInhousePart(Model theModel){
         InhousePart inhousepart=new InhousePart();
-        theModel.addAttribute("inhousepart",inhousepart);
+        theModel.addAttribute("inhousePart",inhousepart);
         return "InhousePartForm";
     }
 
     @PostMapping("/showFormAddInPart")
-    public String submitForm(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult theBindingResult, Model theModel){
-        theModel.addAttribute("inhousepart",part);
+    public String submitForm(@Valid @ModelAttribute("inhousePart") InhousePart part, BindingResult theBindingResult, Model theModel){
+        theModel.addAttribute("inhousePart",part);
         if(theBindingResult.hasErrors()){
             return "InhousePartForm";
         }

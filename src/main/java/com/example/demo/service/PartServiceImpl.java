@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import com.example.demo.exceptions.InvalidInventoryException; //Importing exceptions, specifically for Min/Max inventory
 
 /**
  *
@@ -54,15 +55,24 @@ public class PartServiceImpl implements PartService{
         return thePart;
     }
 
-    @Override
-    public void save(Part thePart) {
-            partRepository.save(thePart);
-
-    }
+    //@Override
+    //public void save(Part thePart) {
+    //       partRepository.save(thePart);
+//
+//  }
 
     @Override
     public void deleteById(int theId) {
         Long theIdl=(long)theId;
         partRepository.deleteById(theIdl);
     }
+
+    @Override
+    public void save(Part thePart) {
+        if (thePart.getInv() < thePart.getMinInv() || thePart.getInv() > thePart.getMaxInv()) {
+            throw new InvalidInventoryException("Inventory should be between minimum and maximum inventory values.");
+        }
+        partRepository.save(thePart);
+    }
+
 }

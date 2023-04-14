@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import javax.annotation.PostConstruct;
 import java.util.List;
 
 /**
@@ -60,14 +61,15 @@ public class MainScreenControllerr {
         return "about";
     }
 
+    @PostConstruct
     private void addSampleInventory() {
         if (partService.listAll("").isEmpty() && productService.listAll("").isEmpty()) {
             // Create and save sample ingredients (parts)
-            Part espresso = new Part("Espresso", 1.0, 500);
-            Part milk = new Part("Milk", 0.5, 1000);
-            Part whippedCream = new Part("Whipped Cream", 0.25, 200);
-            Part chocolateSyrup = new Part("Chocolate Syrup", 0.75, 300);
-            Part caramelSyrup = new Part("Caramel Syrup", 0.75, 300);
+            Part espresso = new Part("Espresso", 1.0, 500, 1000, 100);
+            Part milk = new Part("Milk", 0.5, 1000, 5000, 100);
+            Part whippedCream = new Part("Whipped Cream", 0.25, 200, 1000, 20);
+            Part chocolateSyrup = new Part("Chocolate Syrup", 0.75, 300, 1000, 50);
+            Part caramelSyrup = new Part("Caramel Syrup", 0.75, 300, 1000, 50);
 
             partService.save(espresso);
             partService.save(milk);
