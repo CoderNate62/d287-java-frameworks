@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import com.example.demo.exceptions.InvalidInventoryException;
 
 import javax.validation.Valid;
 
@@ -43,14 +45,24 @@ public class AddOutsourcedPartController {
         if(bindingResult.hasErrors()){
             return "OutsourcedPartForm";
         }
-        else{
-        OutsourcedPartService repo=context.getBean(OutsourcedPartServiceImpl.class);
-        OutsourcedPart op=repo.findById((int)part.getId());
-        if(op!=null)part.setProducts(op.getProducts());
+        else {
+            if (part.getInv() < part.getMinInv() || part.getInv() > part.getMaxInv()) {
+                throw new InvalidInventoryException("Inventory should be between Min and Max Inventory values.");
+            }
+
+            OutsourcedPartService repo=context.getBean(OutsourcedPartServiceImpl.class);
+            OutsourcedPart op=repo.findById((int)part.getId());
+            if(op!=null)part.setProducts(op.getProducts());
             repo.save(part);
-        return "confirmationaddpart";}
+            return "confirmationaddpart";
+        }
     }
 
+    @ExceptionHandler(InvalidInventoryException.class)
+    public String handleInvalidInventoryException(InvalidInventoryException exception, Model model) {
+        model.addAttribute("errorMessage", exception.getMessage());
+        return "inventory_error";
+    }
 
 
 }
