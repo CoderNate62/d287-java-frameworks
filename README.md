@@ -410,3 +410,31 @@ Add this (above text) to newly created README.md file, per part B instructions.
 
 Part K
 Subsequent to the addition of this to a README file, the project will be exported from the IDE as a ZIP file which will be submitted with the repository branch history file and the URL to the git repository for evaluation.
+
+
+Re-Submission
+Per the feedback from the first submission, the following are the subsequent changes made to the project.
+The addition of an in-store inventory of ingredients (“parts”) and the separation of labeling of this page from the outsourced inventory of ingredients (“parts”). 
+File: \src\main\resources\templates\InhousePartForm.html
+Lines: Many
+Change: Bring up to the same standard as the previously edited OutsourcedPartForm.html and made uniform.
+File: \src\main\resources\templates\OutsourcedPartForm.html
+Lines: 9, 13
+Change: Relabeled as “Outsourced Ingredient (“Part”)”.
+File: \src\main\resources\templates\mainscreen.html
+Lines: 30, 31
+Change: Changed the button labeling to lead to “In Store” and “Outsourced”.
+
+Correcting the placement of the error message feedback from the first submission: “When entering invalid information, the error message should display below the field as shown in the user guide.” 
+Error message moved inside of existing <div> tag to move underneath the proper field.
+File: \src\main\resources\templates\InhousePartForm.html
+Lines: 25-35
+Change: Moved error messages for price and inventory into the <div> tag to place message underneath the proper field.
+File: \src\main\resources\templates\OutsourcedPartForm.html
+Lines: 25-34
+Change: Moved error messages for price and inventory into the <div> tag to place message underneath the proper field.
+
+Updated the README file to include all of this additional information present here.
+
+Add/commit/push changes to working_branch via git.
+

@@ -1,3 +1,9 @@
+commit 77f6a9942d1d5912a8911ed8392e18b8028f52d9
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Fri Apr 14 20:07:12 2023 -0500
+
+    Added README file and branch_history.txt
+
 commit 0aecefacec3774aa8ca88aec2accb7b9af7a7213
 Author: Nathaniel Allen <nall171@wgu.edu>
 Date:   Fri Apr 14 19:31:18 2023 -0500
